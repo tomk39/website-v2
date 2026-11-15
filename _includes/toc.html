@@ -5,7 +5,14 @@
     {% for heading in headings offset: 1 %}
       {% assign title = heading | split: '</h2>' | first | split: '>' | last | strip_html %}
       {% if title != "" %}
-        <li><a href="#{{ title | slugify }}">{{ title }}</a></li>
+        {% comment %} Use the id Kramdown gave the heading; slugify differs for dashes and punctuation. {% endcomment %}
+        {% assign open_tag = heading | split: '>' | first %}
+        {% if open_tag contains 'id="' %}
+          {% assign anchor = open_tag | split: 'id="' | last | split: '"' | first %}
+        {% else %}
+          {% assign anchor = title | slugify %}
+        {% endif %}
+        <li><a href="#{{ anchor }}">{{ title }}</a></li>
       {% endif %}
     {% endfor %}
   </ol>
