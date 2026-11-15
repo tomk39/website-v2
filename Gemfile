@@ -34,3 +34,9 @@ gem "wdm", "~> 0.1", :platforms => [:mingw, :x64_mingw, :mswin]
 gem "http_parser.rb", "~> 0.6.0", :platforms => [:jruby]
 
 gem "jekyll_picture_tag"
+
+# Local QA only: checks the built site (_site/) for broken links, missing images and alt text.
+# Run: bundle exec htmlproofer ./_site --disable-external
+group :development do
+  gem "html-proofer", "~> 5.0"
+end
