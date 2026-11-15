@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">VXLAN packet from Leaf1 to Leaf2 in asymmetric and symmetric IRB</title>
+  <desc id="d">The same packet from Host A to Host B as Leaf1 sends it. The outer IP header (192.0.2.11 to 192.0.2.12) and UDP destination port 4789 are identical in both models. Asymmetric IRB: VNI 10020, inner Ethernet from the anycast gateway MAC 02:00:00:00:00:01 to Host B's MAC 02:bb:bb:bb:bb:bb, TTL decremented once at Leaf1. Symmetric IRB: VNI 50001, inner Ethernet from Leaf1's router MAC 02:00:00:11:11:11 to Leaf2's router MAC 02:00:00:22:22:22, TTL decremented at Leaf1 and again at Leaf2.</desc>
+
+  <!-- Row 1: asymmetric -->
+  <rect x="24" y="16" width="300" height="28" rx="14" fill="#0e7490"/>
+  <text x="40" y="35" font-size="14" font-weight="700" fill="#ffffff">Asymmetric IRB · Leaf1 → Leaf2</text>
+  <g>
+    <rect x="24" y="52" width="180" height="84" rx="6" fill="#475569"/>
+    <text x="36" y="76" font-size="12" font-weight="700" fill="#ffffff">Outer IP</text>
+    <text x="36" y="98" font-size="13" fill="#ffffff">192.0.2.11 → 192.0.2.12</text>
+    <rect x="212" y="52" width="92" height="84" rx="6" fill="#475569"/>
+    <text x="224" y="76" font-size="12" font-weight="700" fill="#ffffff">UDP</text>
+    <text x="224" y="98" font-size="13" fill="#ffffff">dst 4789</text>
+    <rect x="312" y="52" width="124" height="84" rx="6" fill="#0e7490"/>
+    <text x="324" y="76" font-size="12" font-weight="700" fill="#ffffff">VXLAN</text>
+    <text x="324" y="98" font-size="13" font-weight="700" fill="#ffffff">VNI 10020</text>
+    <text x="324" y="118" font-size="12" fill="#ffffff">dest. L2VNI</text>
+    <rect x="444" y="52" width="296" height="84" rx="6" fill="#0e7490"/>
+    <text x="456" y="76" font-size="12" font-weight="700" fill="#ffffff">Inner Ethernet</text>
+    <text x="456" y="98" font-size="13" fill="#ffffff">src 02:00:00:00:00:01 (anycast gw)</text>
+    <text x="456" y="118" font-size="13" fill="#ffffff">dst 02:bb:bb:bb:bb:bb (Host B)</text>
+    <rect x="748" y="52" width="228" height="84" rx="6" fill="#475569"/>
+    <text x="760" y="76" font-size="12" font-weight="700" fill="#ffffff">Inner IP</text>
+    <text x="760" y="98" font-size="13" fill="#ffffff">198.51.100.10 → 203.0.113.20</text>
+    <text x="760" y="118" font-size="13" fill="#ffffff">TTL −1 at Leaf1 only</text>
+  </g>
+
+  <!-- Row 2: symmetric -->
+  <rect x="24" y="160" width="300" height="28" rx="14" fill="#6d28d9"/>
+  <text x="40" y="179" font-size="14" font-weight="700" fill="#ffffff">Symmetric IRB · Leaf1 → Leaf2</text>
+  <g>
+    <rect x="24" y="196" width="180" height="84" rx="6" fill="#475569"/>
+    <text x="36" y="220" font-size="12" font-weight="700" fill="#ffffff">Outer IP</text>
+    <text x="36" y="242" font-size="13" fill="#ffffff">192.0.2.11 → 192.0.2.12</text>
+    <rect x="212" y="196" width="92" height="84" rx="6" fill="#475569"/>
+    <text x="224" y="220" font-size="12" font-weight="700" fill="#ffffff">UDP</text>
+    <text x="224" y="242" font-size="13" fill="#ffffff">dst 4789</text>
+    <rect x="312" y="196" width="124" height="84" rx="6" fill="#6d28d9"/>
+    <text x="324" y="220" font-size="12" font-weight="700" fill="#ffffff">VXLAN</text>
+    <text x="324" y="242" font-size="13" font-weight="700" fill="#ffffff">VNI 50001</text>
+    <text x="324" y="262" font-size="12" fill="#ffffff">VRF L3VNI</text>
+    <rect x="444" y="196" width="296" height="84" rx="6" fill="#6d28d9"/>
+    <text x="456" y="220" font-size="12" font-weight="700" fill="#ffffff">Inner Ethernet</text>
+    <text x="456" y="242" font-size="13" fill="#ffffff">src 02:00:00:11:11:11 (Leaf1 RMAC)</text>
+    <text x="456" y="262" font-size="13" fill="#ffffff">dst 02:00:00:22:22:22 (Leaf2 RMAC)</text>
+    <rect x="748" y="196" width="228" height="84" rx="6" fill="#6d28d9"/>
+    <text x="760" y="220" font-size="12" font-weight="700" fill="#ffffff">Inner IP</text>
+    <text x="760" y="242" font-size="13" fill="#ffffff">198.51.100.10 → 203.0.113.20</text>
+    <text x="760" y="262" font-size="13" fill="#ffffff">TTL −1 at Leaf1, −1 at Leaf2</text>
+  </g>
+
+  <!-- note -->
+  <rect x="24" y="294" width="952" height="28" rx="6" fill="#475569"/>
+  <text x="500" y="313" font-size="13" fill="#ffffff" text-anchor="middle">Grey fields are identical in both models. Coloured fields are where the two models differ.</text>
+</svg>
