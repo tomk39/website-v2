@@ -1088,6 +1088,7 @@ a:hover {
 .table-wrap table {
   width: 100%;
   min-width: 680px;
+  margin: 1.6rem 0;
   border: 1px solid var(--line);
   border-collapse: separate;
   border-spacing: 0;
@@ -1593,13 +1594,14 @@ a:hover {
   .table-wrap {
     display: block;
     overflow-x: auto;
-    margin-bottom: 1.25rem;
+    margin: 1.6rem 0;
   }
 
   .article-content table,
   .page-content table,
   .table-wrap table {
     min-width: 0;
+    margin: 0;
   }
 
   .article-content table code,
