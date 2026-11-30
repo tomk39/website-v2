@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 40 1120 410" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">Anatomy of a VXLAN packet and who reads each header</title>
+  <desc id="d">The ingress VTEP adds 50 bytes in front of the original Ethernet frame: outer Ethernet (14 bytes, rewritten at every underlay hop), outer IPv4 (20 bytes, VTEP to VTEP, TTL decremented per hop), UDP (8 bytes, source port is a hash of the inner headers, destination port 4789, checksum zero) and VXLAN (8 bytes, I flag set, 24-bit VNI). The original frame follows without an 802.1Q tag. Spines read only the outer Ethernet, outer IP and UDP ports; the egress VTEP reads everything. For a 1500-byte host MTU the outer IP packet is 1550 bytes.</desc>
+  <defs>
+    <marker id="tick" viewBox="0 0 2 10" refX="1" refY="5" markerWidth="2" markerHeight="10" orient="auto"><rect width="2" height="10" fill="#7c8da5"/></marker>
+  </defs>
+
+  <!-- top brackets -->
+  <line x1="24" y1="96" x2="688" y2="96" stroke="#7c8da5" stroke-width="2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <rect x="196" y="58" width="320" height="28" rx="14" fill="#0e7490"/>
+  <text x="356" y="77" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">50 bytes added by the ingress VTEP</text>
+  <line x1="696" y1="96" x2="1094" y2="96" stroke="#7c8da5" stroke-width="2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <rect x="745" y="58" width="300" height="28" rx="14" fill="#1e3a8a"/>
+  <text x="895" y="77" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Original frame from the host</text>
+
+  <!-- header boxes -->
+  <g fill="#ffffff">
+    <rect x="24" y="112" width="150" height="60" rx="6" fill="#475569"/>
+    <text x="36" y="136" font-size="13" font-weight="700">Outer Ethernet</text>
+    <text x="36" y="156" font-size="12">14 bytes</text>
+
+    <rect x="182" y="112" width="190" height="60" rx="6" fill="#475569"/>
+    <text x="194" y="136" font-size="13" font-weight="700">Outer IPv4</text>
+    <text x="194" y="156" font-size="12">20 bytes</text>
+
+    <rect x="380" y="112" width="150" height="60" rx="6" fill="#475569"/>
+    <text x="392" y="136" font-size="13" font-weight="700">UDP</text>
+    <text x="392" y="156" font-size="12">8 bytes</text>
+
+    <rect x="538" y="112" width="150" height="60" rx="6" fill="#0e7490"/>
+    <text x="550" y="136" font-size="13" font-weight="700">VXLAN</text>
+    <text x="550" y="156" font-size="12">8 bytes</text>
+
+    <rect x="696" y="112" width="190" height="60" rx="6" fill="#1d4ed8"/>
+    <text x="708" y="136" font-size="13" font-weight="700">Inner Ethernet</text>
+    <text x="708" y="156" font-size="12">14 bytes</text>
+
+    <rect x="894" y="112" width="200" height="60" rx="6" fill="#1e3a8a"/>
+    <text x="906" y="136" font-size="13" font-weight="700">Inner IP + payload</text>
+    <text x="906" y="156" font-size="12">up to 1500 bytes</text>
+  </g>
+
+  <!-- field detail cards -->
+  <g fill="#ffffff" font-size="12">
+    <rect x="24" y="180" width="150" height="104" rx="6" fill="#334155"/>
+    <text x="36" y="202">dst: next-hop MAC</text>
+    <text x="36" y="222">src: own port MAC</text>
+    <text x="36" y="242">rewritten at</text>
+    <text x="36" y="262">every hop</text>
+
+    <rect x="182" y="180" width="190" height="104" rx="6" fill="#334155"/>
+    <text x="194" y="202">src 192.0.2.11 (VTEP)</text>
+    <text x="194" y="222">dst 192.0.2.12 (VTEP)</text>
+    <text x="194" y="242">TTL −1 per hop</text>
+    <text x="194" y="262">spines route on this</text>
+
+    <rect x="380" y="180" width="150" height="104" rx="6" fill="#334155"/>
+    <text x="392" y="202">src: hash of inner</text>
+    <text x="392" y="222">headers (entropy)</text>
+    <text x="392" y="242">dst: 4789</text>
+    <text x="392" y="262">checksum: 0</text>
+
+    <rect x="538" y="180" width="150" height="104" rx="6" fill="#334155"/>
+    <text x="550" y="202">flags 0x08 (I bit)</text>
+    <text x="550" y="222">VNI: 24 bits</text>
+    <text x="550" y="242">e.g. 10010</text>
+    <text x="550" y="262">rest reserved</text>
+
+    <rect x="696" y="180" width="190" height="104" rx="6" fill="#334155"/>
+    <text x="708" y="202">bridged: host → host</text>
+    <text x="708" y="222">routed: RMAC → RMAC</text>
+    <text x="708" y="242">no 802.1Q tag</text>
+
+    <rect x="894" y="180" width="200" height="104" rx="6" fill="#334155"/>
+    <text x="906" y="202">never touched by spines</text>
+    <text x="906" y="222">inner TTL −1 only</text>
+    <text x="906" y="242">where a leaf routes</text>
+  </g>
+
+  <!-- who reads what -->
+  <line x1="24" y1="304" x2="530" y2="304" stroke="#7c8da5" stroke-width="2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <rect x="97" y="316" width="360" height="28" rx="14" fill="#475569"/>
+  <text x="277" y="335" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">A spine reads only this (UDP ports feed ECMP)</text>
+  <line x1="538" y1="304" x2="1094" y2="304" stroke="#7c8da5" stroke-width="2" marker-start="url(#tick)" marker-end="url(#tick)"/>
+  <rect x="656" y="316" width="320" height="28" rx="14" fill="#1d4ed8"/>
+  <text x="816" y="335" font-size="13" font-weight="600" fill="#ffffff" text-anchor="middle">Only the egress VTEP looks in here</text>
+
+  <!-- MTU -->
+  <rect x="24" y="368" width="1070" height="64" rx="6" fill="#0e7490"/>
+  <text x="40" y="392" font-size="13" font-weight="700" fill="#ffffff">MTU: 1500 inner IP + 14 inner Ethernet + 8 VXLAN + 8 UDP + 20 outer IPv4 = 1550-byte outer IP packet</text>
+  <text x="40" y="416" font-size="12" fill="#ffffff">Underlay IP MTU must be at least 1550 for a 1500-byte host MTU (IPv6 underlay: 1570). Most fabrics simply run jumbo frames end to end.</text>
+</svg>

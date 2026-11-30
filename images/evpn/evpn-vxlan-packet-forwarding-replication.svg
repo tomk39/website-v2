@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 500" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">ARP broadcast flooded with ingress replication in L2VNI 10010</title>
+  <desc id="d">Host A sends an ARP broadcast on VLAN 10. Leaf1 has no binding to answer it, so it floods: it looks up the flood list for VNI 10010, built from the Type 3 routes of Leaf2, Leaf3 and Leaf4, and sends three separate unicast VXLAN copies, one to each VTEP. Leaf2 delivers the frame to Host C on VLAN 10 and not to VLAN 20. Leaf3, the designated forwarder for ESI-1, delivers it to Host D. Leaf4 is not the designated forwarder and does not send it to ESI-1. Border1 has no VNI 10010, advertised no Type 3 route for it, and receives no copy.</desc>
+  <defs>
+    <marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/></marker>
+    <marker id="aGrey" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#7c8da5"/></marker>
+  </defs>
+
+  <!-- Host A to Leaf1 -->
+  <rect x="24" y="200" width="150" height="56" rx="6" fill="#475569"/>
+  <text x="99" y="223" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Host A</text>
+  <text x="99" y="242" font-size="12" fill="#ffffff" text-anchor="middle">ARP who-has .30</text>
+  <line x1="174" y1="228" x2="226" y2="228" stroke="#7c8da5" stroke-width="2" marker-end="url(#aGrey)"/>
+
+  <!-- Leaf1 -->
+  <rect x="232" y="180" width="230" height="96" rx="6" fill="#1d4ed8"/>
+  <text x="246" y="204" font-size="15" font-weight="700" fill="#ffffff">Leaf1 · 192.0.2.11</text>
+  <text x="246" y="226" font-size="12" fill="#ffffff">no MAC/IP binding for</text>
+  <text x="246" y="244" font-size="12" fill="#ffffff">198.51.100.30 → flood</text>
+  <text x="246" y="262" font-size="12" fill="#ffffff">VLAN 10 → VNI 10010</text>
+
+  <!-- flood list -->
+  <rect x="232" y="292" width="230" height="124" rx="6" fill="#334155"/>
+  <text x="246" y="316" font-size="13" font-weight="700" fill="#ffffff">Flood list · VNI 10010</text>
+  <text x="246" y="336" font-size="12" fill="#ffffff">built from Type 3 routes</text>
+  <text x="246" y="358" font-size="12" fill="#ffffff">192.0.2.12  Leaf2</text>
+  <text x="246" y="378" font-size="12" fill="#ffffff">192.0.2.13  Leaf3</text>
+  <text x="246" y="398" font-size="12" fill="#ffffff">192.0.2.14  Leaf4</text>
+
+  <rect x="212" y="132" width="270" height="30" rx="15" fill="#0e7490"/>
+  <text x="347" y="152" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">1 frame in → 3 unicast copies out</text>
+
+  <!-- copies -->
+  <g stroke="#0891b2" stroke-width="3" stroke-dasharray="6 4" fill="none">
+    <line x1="462" y1="200" x2="592" y2="75" marker-end="url(#aCyan)"/>
+    <line x1="462" y1="222" x2="592" y2="195" marker-end="url(#aCyan)"/>
+    <line x1="462" y1="244" x2="592" y2="315" marker-end="url(#aCyan)"/>
+  </g>
+
+  <!-- receiving VTEPs -->
+  <g fill="#ffffff">
+    <rect x="600" y="40" width="250" height="70" rx="6" fill="#1d4ed8"/>
+    <text x="614" y="64" font-size="14" font-weight="700">Leaf2 · 192.0.2.12</text>
+    <text x="614" y="86" font-size="12">VNI 10010 → VLAN 10 → Host C</text>
+    <text x="614" y="102" font-size="12">VLAN 20 not involved</text>
+
+    <rect x="600" y="160" width="250" height="70" rx="6" fill="#1d4ed8"/>
+    <text x="614" y="184" font-size="14" font-weight="700">Leaf3 · 192.0.2.13</text>
+    <text x="614" y="206" font-size="12">DF for ESI-1 (Type 4 election)</text>
+
+    <rect x="600" y="280" width="250" height="70" rx="6" fill="#1d4ed8"/>
+    <text x="614" y="304" font-size="14" font-weight="700">Leaf4 · 192.0.2.14</text>
+    <text x="614" y="326" font-size="12">non-DF for ESI-1 → drops it</text>
+    <text x="614" y="342" font-size="12">toward the segment</text>
+
+    <rect x="600" y="400" width="250" height="70" rx="6" fill="#475569" stroke="#7c8da5" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="614" y="424" font-size="14" font-weight="700">Border1 · 192.0.2.21</text>
+    <text x="614" y="446" font-size="12">no VNI 10010, no Type 3</text>
+    <text x="614" y="462" font-size="12">→ receives no copy</text>
+  </g>
+
+  <!-- egress to hosts -->
+  <line x1="850" y1="75" x2="914" y2="75" stroke="#0891b2" stroke-width="3" marker-end="url(#aCyan)"/>
+  <rect x="920" y="48" width="170" height="54" rx="6" fill="#475569"/>
+  <text x="1005" y="71" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Host C</text>
+  <text x="1005" y="90" font-size="12" fill="#ffffff" text-anchor="middle">198.51.100.30</text>
+
+  <line x1="850" y1="195" x2="914" y2="240" stroke="#0891b2" stroke-width="3" marker-end="url(#aCyan)"/>
+  <line x1="850" y1="315" x2="914" y2="270" stroke="#7c8da5" stroke-width="2" stroke-dasharray="4 4"/>
+  <g stroke="#dc2626" stroke-width="3">
+    <line x1="872" y1="290" x2="890" y2="308"/>
+    <line x1="890" y1="290" x2="872" y2="308"/>
+  </g>
+  <rect x="920" y="228" width="170" height="54" rx="6" fill="#475569"/>
+  <text x="1005" y="251" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Host D (ESI-1)</text>
+  <text x="1005" y="270" font-size="12" fill="#ffffff" text-anchor="middle">198.51.100.40</text>
+</svg>

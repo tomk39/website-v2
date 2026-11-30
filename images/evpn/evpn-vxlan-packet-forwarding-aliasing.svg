@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 36 1120 434" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">Aliasing: Leaf1 load-balances flows to a multihomed host across two VTEPs</title>
+  <desc id="d">Host D is attached to Leaf3 and Leaf4 on all-active Ethernet segment ESI-1. Only Leaf3 learned Host D's MAC and advertised a Type 2 route, but both leaves advertised per-EVI Type 1 routes for ESI-1. Leaf1 therefore resolves MAC 02:dd:dd:dd:dd:dd to ESI-1 and ESI-1 to the VTEPs 192.0.2.13 and 192.0.2.14, and hashes each flow to one of them: flow 1 to Leaf3, flow 2 to Leaf4. If Host D's link to Leaf3 fails, Leaf3 withdraws its per-ES Type 1 route and Leaf1 removes 192.0.2.13 from ESI-1 for every MAC behind the segment at once.</desc>
+  <defs>
+    <marker id="aGreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#059669"/></marker>
+    <marker id="aCyan" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0891b2"/></marker>
+  </defs>
+
+  <!-- Leaf1 -->
+  <rect x="24" y="120" width="300" height="100" rx="6" fill="#1d4ed8"/>
+  <text x="38" y="146" font-size="15" font-weight="700" fill="#ffffff">Leaf1 · 192.0.2.11</text>
+  <text x="38" y="170" font-size="12" fill="#ffffff">Host A → Host D, VLAN 10</text>
+  <text x="38" y="190" font-size="12" fill="#ffffff">bridged in VNI 10010</text>
+
+  <!-- MAC table card -->
+  <rect x="24" y="232" width="300" height="140" rx="6" fill="#334155"/>
+  <text x="38" y="256" font-size="13" font-weight="700" fill="#ffffff">Leaf1 forwarding state</text>
+  <text x="38" y="278" font-size="12" fill="#ffffff">MAC 02:dd:dd:dd:dd:dd → ESI-1</text>
+  <text x="38" y="298" font-size="12" fill="#ffffff">ESI-1 → 192.0.2.13, 192.0.2.14</text>
+  <text x="38" y="322" font-size="12" fill="#ffffff">Type 2 for D: from Leaf3 only</text>
+  <text x="38" y="342" font-size="12" fill="#ffffff">Type 1 per-ES + per-EVI: Leaf3, Leaf4</text>
+  <text x="38" y="362" font-size="12" fill="#ffffff">→ hash picks one VTEP per flow</text>
+
+  <!-- flows -->
+  <line x1="324" y1="150" x2="590" y2="88" stroke="#059669" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#aGreen)"/>
+  <line x1="324" y1="196" x2="590" y2="262" stroke="#0891b2" stroke-width="3" stroke-dasharray="6 4" marker-end="url(#aCyan)"/>
+  <rect x="352" y="72" width="190" height="26" rx="13" fill="#047857"/>
+  <text x="447" y="90" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">flow 1 → VTEP 192.0.2.13</text>
+  <rect x="352" y="262" width="190" height="26" rx="13" fill="#0e7490"/>
+  <text x="447" y="280" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">flow 2 → VTEP 192.0.2.14</text>
+
+  <!-- Leaf3 / Leaf4 -->
+  <g fill="#ffffff">
+    <rect x="600" y="52" width="240" height="72" rx="6" fill="#1d4ed8"/>
+    <text x="614" y="78" font-size="14" font-weight="700">Leaf3 · 192.0.2.13</text>
+    <text x="614" y="100" font-size="12">learned D locally, sent Type 2</text>
+    <rect x="600" y="228" width="240" height="72" rx="6" fill="#1d4ed8"/>
+    <text x="614" y="254" font-size="14" font-weight="700">Leaf4 · 192.0.2.14</text>
+    <text x="614" y="276" font-size="12">no Type 2 for D, still a path</text>
+  </g>
+
+  <!-- access -->
+  <line x1="840" y1="88" x2="920" y2="160" stroke="#059669" stroke-width="3" marker-end="url(#aGreen)"/>
+  <line x1="840" y1="264" x2="920" y2="196" stroke="#0891b2" stroke-width="3" marker-end="url(#aCyan)"/>
+  <ellipse cx="900" cy="178" rx="18" ry="46" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+  <rect x="926" y="150" width="170" height="56" rx="6" fill="#475569"/>
+  <text x="1011" y="173" font-size="13" font-weight="700" fill="#ffffff" text-anchor="middle">Host D (ESI-1)</text>
+  <text x="1011" y="192" font-size="12" fill="#ffffff" text-anchor="middle">198.51.100.40</text>
+
+  <!-- failure note -->
+  <rect x="24" y="392" width="1072" height="60" rx="6" fill="#b45309"/>
+  <text x="40" y="416" font-size="13" font-weight="700" fill="#ffffff">If Host D's link to Leaf3 fails: Leaf3 withdraws its per-ES Type 1 route for ESI-1.</text>
+  <text x="40" y="438" font-size="12" fill="#ffffff">Leaf1 removes 192.0.2.13 from ESI-1 in one step for every MAC behind the segment (mass withdrawal); per-MAC Type 2 withdrawals follow later.</text>
+</svg>

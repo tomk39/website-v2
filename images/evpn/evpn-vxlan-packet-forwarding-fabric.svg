@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 620" role="img" aria-labelledby="t d" font-family="system-ui, -apple-system, Segoe UI, Roboto, sans-serif">
+  <title id="t">Reference EVPN-VXLAN fabric used for every packet walk</title>
+  <desc id="d">Two spines carry only the underlay. Five VTEPs connect to both spines: Leaf1 (192.0.2.11, VLAN 10), Leaf2 (192.0.2.12, VLAN 10 and 20), Leaf3 (192.0.2.13, VLAN 10), Leaf4 (192.0.2.14, VLAN 10) and Border1 (192.0.2.21, VRF only). All VTEPs carry VRF TENANT-A with L3VNI 50001. Host A (198.51.100.10) is on Leaf1. Host C (198.51.100.30) and Host B (203.0.113.20) are on Leaf2. Host D (198.51.100.40) is dual-homed to Leaf3 and Leaf4 on an all-active Ethernet segment. Border1 connects to an external router that provides the default route. VLAN 10 maps to L2VNI 10010, VLAN 20 to L2VNI 10020.</desc>
+
+  <!-- underlay links: every leaf to both spines -->
+  <g stroke="#7c8da5" stroke-width="2" fill="none">
+    <line x1="122" y1="200" x2="440" y2="72"/>
+    <line x1="122" y1="200" x2="680" y2="72"/>
+    <line x1="340" y1="200" x2="440" y2="72"/>
+    <line x1="340" y1="200" x2="680" y2="72"/>
+    <line x1="558" y1="200" x2="440" y2="72"/>
+    <line x1="558" y1="200" x2="680" y2="72"/>
+    <line x1="776" y1="200" x2="440" y2="72"/>
+    <line x1="776" y1="200" x2="680" y2="72"/>
+    <line x1="994" y1="200" x2="440" y2="72"/>
+    <line x1="994" y1="200" x2="680" y2="72"/>
+  </g>
+
+  <!-- access links -->
+  <g stroke="#7c8da5" stroke-width="2" fill="none">
+    <line x1="122" y1="296" x2="99" y2="400"/>
+    <line x1="340" y1="296" x2="262" y2="400"/>
+    <line x1="340" y1="296" x2="418" y2="400"/>
+    <line x1="558" y1="296" x2="667" y2="420"/>
+    <line x1="776" y1="296" x2="667" y2="420"/>
+    <line x1="994" y1="296" x2="994" y2="400"/>
+  </g>
+  <!-- Ethernet segment (LAG) marker -->
+  <ellipse cx="667" cy="392" rx="58" ry="14" fill="none" stroke="#d97706" stroke-width="2.5" stroke-dasharray="6 4"/>
+
+  <!-- spines -->
+  <rect x="350" y="24" width="180" height="48" rx="6" fill="#475569"/>
+  <text x="440" y="54" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Spine1 (underlay)</text>
+  <rect x="590" y="24" width="180" height="48" rx="6" fill="#475569"/>
+  <text x="680" y="54" font-size="14" font-weight="600" fill="#ffffff" text-anchor="middle">Spine2 (underlay)</text>
+
+  <!-- leaves -->
+  <g font-size="12" fill="#ffffff">
+    <rect x="24" y="200" width="196" height="96" rx="6" fill="#1d4ed8"/>
+    <text x="38" y="222" font-size="15" font-weight="700">Leaf1</text>
+    <text x="38" y="242">VTEP 192.0.2.11</text>
+    <text x="38" y="262">VLAN 10</text>
+    <text x="38" y="282">L3VNI 50001</text>
+
+    <rect x="242" y="200" width="196" height="96" rx="6" fill="#1d4ed8"/>
+    <text x="256" y="222" font-size="15" font-weight="700">Leaf2</text>
+    <text x="256" y="242">VTEP 192.0.2.12</text>
+    <text x="256" y="262">VLAN 10, VLAN 20</text>
+    <text x="256" y="282">L3VNI 50001</text>
+
+    <rect x="460" y="200" width="196" height="96" rx="6" fill="#1d4ed8"/>
+    <text x="474" y="222" font-size="15" font-weight="700">Leaf3</text>
+    <text x="474" y="242">VTEP 192.0.2.13</text>
+    <text x="474" y="262">VLAN 10</text>
+    <text x="474" y="282">L3VNI 50001</text>
+
+    <rect x="678" y="200" width="196" height="96" rx="6" fill="#1d4ed8"/>
+    <text x="692" y="222" font-size="15" font-weight="700">Leaf4</text>
+    <text x="692" y="242">VTEP 192.0.2.14</text>
+    <text x="692" y="262">VLAN 10</text>
+    <text x="692" y="282">L3VNI 50001</text>
+
+    <rect x="896" y="200" width="196" height="96" rx="6" fill="#0e7490"/>
+    <text x="910" y="222" font-size="15" font-weight="700">Border1</text>
+    <text x="910" y="242">VTEP 192.0.2.21</text>
+    <text x="910" y="262">VRF only, no VLANs</text>
+    <text x="910" y="282">L3VNI 50001</text>
+  </g>
+
+  <!-- hosts -->
+  <g fill="#ffffff" text-anchor="middle">
+    <rect x="24" y="400" width="150" height="52" rx="6" fill="#475569"/>
+    <text x="99" y="422" font-size="13" font-weight="700">Host A · VLAN 10</text>
+    <text x="99" y="441" font-size="12">198.51.100.10</text>
+
+    <rect x="187" y="400" width="150" height="52" rx="6" fill="#475569"/>
+    <text x="262" y="422" font-size="13" font-weight="700">Host C · VLAN 10</text>
+    <text x="262" y="441" font-size="12">198.51.100.30</text>
+
+    <rect x="343" y="400" width="150" height="52" rx="6" fill="#475569"/>
+    <text x="418" y="422" font-size="13" font-weight="700">Host B · VLAN 20</text>
+    <text x="418" y="441" font-size="12">203.0.113.20</text>
+
+    <rect x="592" y="420" width="150" height="52" rx="6" fill="#475569"/>
+    <text x="667" y="442" font-size="13" font-weight="700">Host D · VLAN 10</text>
+    <text x="667" y="461" font-size="12">198.51.100.40</text>
+
+    <rect x="919" y="400" width="150" height="52" rx="6" fill="#475569" stroke="#7c8da5" stroke-width="2" stroke-dasharray="6 4"/>
+    <text x="994" y="422" font-size="13" font-weight="700">External router</text>
+    <text x="994" y="441" font-size="12">default 0.0.0.0/0</text>
+  </g>
+
+  <!-- ESI label -->
+  <rect x="552" y="484" width="230" height="26" rx="13" fill="#b45309"/>
+  <text x="667" y="502" font-size="12" font-weight="600" fill="#ffffff" text-anchor="middle">ESI-1 · all-active (Leaf3 + Leaf4)</text>
+
+  <!-- legend -->
+  <g font-size="13" fill="#ffffff">
+    <rect x="24" y="540" width="340" height="32" rx="6" fill="#1e3a8a"/>
+    <text x="40" y="561">VLAN 10 → L2VNI 10010 · 198.51.100.0/24</text>
+    <rect x="378" y="540" width="340" height="32" rx="6" fill="#1e3a8a"/>
+    <text x="394" y="561">VLAN 20 → L2VNI 10020 · 203.0.113.0/24</text>
+    <rect x="732" y="540" width="360" height="32" rx="6" fill="#6d28d9"/>
+    <text x="748" y="561">VRF TENANT-A → L3VNI 50001 (symmetric)</text>
+    <rect x="24" y="580" width="1068" height="28" rx="6" fill="#334155"/>
+    <text x="40" y="599" font-size="12">Anycast gateway MAC 02:00:00:00:00:01 on every leaf · spines only route the underlay and never decapsulate</text>
+  </g>
+</svg>
