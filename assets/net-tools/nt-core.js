@@ -463,6 +463,21 @@
 
   /* ---------- mounting ---------- */
   NT.tools = NT.tools || {};
+  /* Usage counting (GoatCounter). One event per tool per page view, on the first
+     submit, change or button click. Sends only the tool name, never what was typed.
+     Does nothing when GoatCounter is not loaded (local preview, ad blockers). */
+  function countUse(name, el) {
+    let done = false;
+    const hit = () => {
+      if (done) return;
+      done = true;
+      const gc = window.goatcounter;
+      if (gc && typeof gc.count === "function") gc.count({ path: "tool-use/" + name, title: "Tool used: " + name, event: true });
+    };
+    el.addEventListener("submit", hit);
+    el.addEventListener("change", hit);
+    el.addEventListener("click", (e) => { if (e.target.closest("button")) hit(); });
+  }
   NT.register = function (name, fn) { NT.tools[name] = fn; if (document.readyState !== "loading") mountAll(); };
   function mountAll() {
     document.querySelectorAll("[data-nt-shell]").forEach(mountShell);
@@ -479,6 +494,7 @@
       }
       fn(el);
       el.querySelectorAll(".nt-grid").forEach(NT.masonry);
+      countUse(el.dataset.ntTool, el);
     });
     document.querySelectorAll("[data-nt-geo]").forEach(mountGeo);
   }

@@ -7,7 +7,7 @@ permalink: /:categories/:title/
 timezone: Asia/Dubai
 logo: /android-chrome-512x512.png
 image: /assets/brand/social-card-v4.jpg
-google_analytics: "G-5WNBNK6X00"
+goatcounter: "tomk"
 
 author:
   name: Tomislav Kranjec
