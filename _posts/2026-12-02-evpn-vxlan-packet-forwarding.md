@@ -401,7 +401,7 @@ The alternative would be to wait for Leaf3 to withdraw a Type 2 route for every 
 
 ### BUM Traffic and the Segment
 
-We saw the DF rule in Packet 1: only the DF sends flooded traffic into a multihomed segment.
+We saw the DF rule in Packet 1: only the DF sends flooded traffic from the fabric into a multihomed segment.
 
 The reverse direction needs a second rule. Suppose Host D sends a broadcast and its LAG hashes it to Leaf4. Leaf4 floods it to its flood list, which includes Leaf3. Leaf3 is the DF for ESI-1. Without a further rule, Leaf3 would send Host D's own broadcast back to Host D.
 
@@ -568,7 +568,7 @@ With underlay multicast, Step 3 of Packet 1 is one packet to the VNI's multicast
 
 ### DF Election
 
-The rule in Packet 1 holds everywhere: only the DF sends flooded traffic into a segment. How the DF is chosen differs:
+The rule in Packet 1 holds everywhere: only the DF sends flooded traffic from the fabric into a segment. How the DF is chosen differs:
 
 * **NX-OS:** per-flow by default; modulo when configured, or automatically if any VTEP on the segment does not use per-flow.
 * **Junos:** modulo by default, with preference-based election as an option.
